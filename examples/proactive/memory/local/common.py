@@ -13,9 +13,28 @@ def get_memory_service() -> MemoryService:
     if SHARED_MEMORY_SERVICE is not None:
         return SHARED_MEMORY_SERVICE
 
+    openrouter_key = os.getenv("OPENROUTER_API_KEY")
+    if openrouter_key:
+        # Use OpenRouter for memory (chat can still use Claude via ANTHROPIC_API_KEY)
+        SHARED_MEMORY_SERVICE = MemoryService(
+            llm_profiles={
+                "default": {
+                    "provider": "openrouter",
+                    "client_backend": "httpx",
+                    "base_url": "https://openrouter.ai",
+                    "api_key": openrouter_key,
+                    "chat_model": "anthropic/claude-3.5-sonnet",
+                    "embed_model": "openai/text-embedding-3-small",
+                },
+            },
+            memorize_config=memorize_config,
+            retrieve_config=retrieve_config,
+        )
+        return SHARED_MEMORY_SERVICE
+
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
-        msg = "Please set OPENAI_API_KEY environment variable"
+        msg = "Please set OPENROUTER_API_KEY or OPENAI_API_KEY environment variable"
         raise ValueError(msg)
 
     SHARED_MEMORY_SERVICE = MemoryService(

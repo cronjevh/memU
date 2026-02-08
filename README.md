@@ -398,6 +398,8 @@ python tests/test_openrouter_vision.py
 
 See [`examples/example_4_openrouter_memory.py`](examples/example_4_openrouter_memory.py) for a complete working example.
 
+**Local run (self-hosted, no exe):** For a step-by-step plan to run memU locally with OpenRouter (install, verify, proactive chat), see [docs/tutorials/local_run_openrouter.md](docs/tutorials/local_run_openrouter.md).
+
 ---
 
 ## 📖 Core APIs
